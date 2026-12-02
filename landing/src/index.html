@@ -21,7 +21,7 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="#top" aria-label="Nimbus4Students">
-        <img src="{{LOGO_SMALL}}" width="48" height="32" alt="">
+        <img src="{{LOGO}}" width="52" height="36" alt="">
         <span class="brand-name" dir="ltr"><span>Nimbus4</span><span>Students</span></span>
       </a>
       <nav id="site-nav" class="site-nav" data-i18n-attr="aria-label:nav.menu">
@@ -58,31 +58,29 @@
             <li data-i18n="hero.chip3"></li>
           </ul>
         </div>
-        <!-- The traces use the original logo.png coordinates, so each one starts
-             exactly where a line of the logo ends. -->
+        <!-- The traces share the coordinates of branding/logo.svg, so each one
+             starts exactly where a line of the logo ends. -->
         <div class="hero-art" aria-hidden="true">
-          <svg class="traces" viewBox="170 295 815 543">
+          <svg class="traces" viewBox="0 0 320 220">
             <g class="wire">
-              <path d="M352 397H150L-10 237V-400"/>
-              <path d="M322 470H120L-90 260V-400"/>
-              <path d="M258 516H60L-20 436"/>
-              <path d="M212 558H40"/>
-              <path d="M186 676L100 762V890"/>
-              <path d="M224 775L170 829V930"/>
+              <path d="M65 84L24 43V-300"/>
+              <path d="M32 108H6L-18 84V-300"/>
+              <path d="M12 134H-22L-42 114"/>
+              <path d="M32 160H8L-14 182V208"/>
+              <path d="M52 184L28 208V228"/>
             </g>
             <g class="pulse">
-              <path pathLength="100" d="M-10 -400V237L150 397H352"/>
-              <path pathLength="100" d="M-90 -400V260L120 470H322"/>
-              <path pathLength="100" d="M100 890V762L186 676"/>
+              <path pathLength="100" d="M24 -300V43L65 84"/>
+              <path pathLength="100" d="M-18 -300V84L6 108H32"/>
+              <path pathLength="100" d="M-14 208V182L8 160H32"/>
             </g>
             <g class="pads">
-              <circle cx="-20" cy="436" r="13"/>
-              <circle cx="40" cy="558" r="13"/>
-              <circle cx="100" cy="890" r="13"/>
-              <circle cx="170" cy="930" r="13"/>
+              <circle cx="-42" cy="114" r="5"/>
+              <circle cx="-14" cy="208" r="5"/>
+              <circle cx="28" cy="228" r="5"/>
             </g>
           </svg>
-          <img src="{{LOGO}}" width="720" height="480" alt="" fetchpriority="high">
+          <img src="{{LOGO}}" width="640" height="440" alt="" fetchpriority="high">
         </div>
       </div>
     </section>

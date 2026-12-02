@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "brand": "node scripts/brand.mjs",
     "dev": "npm run build && node scripts/serve.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name=nimbus4students-landing --branch=main"
   },

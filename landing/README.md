@@ -29,7 +29,7 @@ Open http://localhost:4173. The local server sends the same security headers as 
 
 Each text in `i18n.js` has a key, such as `hero.lead`, which `index.html` uses in `data-i18n="hero.lead"`. The build stops if a key is missing in either language.
 
-The build crops `branding/logo.png` to fixed coordinates, and the hero lines are drawn to meet it. If the logo changes, update the crop in `scripts/build.mjs` and the lines in `index.html`.
+The logo is `branding/logo.svg`, and the browser and phone icons come from `branding/icon.svg`. After editing either, run `npm run brand` to update the PNG and ICO files. The hero lines in `index.html` use the same coordinates as `logo.svg`, so move them too if the logo's left side changes.
 
 Keep the copy high-level. The build also stops if it finds an IP address or an infrastructure name in the output, because those details are for admins only.
 

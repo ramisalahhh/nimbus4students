@@ -8,7 +8,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { transform } from "esbuild";
-import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = path.join(root, "src");
@@ -115,12 +114,8 @@ for (const [lang, copy] of Object.entries(i18n)) {
   }
 }
 
-// The original logo is a large canvas with wide margins and faint edge lines;
-// crop to the cloud itself. The hero traces in index.html rely on this exact box.
-const logo = sharp(path.join(branding, "logo.png")).extract({ left: 170, top: 295, width: 815, height: 543 });
 const assets = {
-  "{{LOGO}}": await emit("logo.webp", await logo.clone().resize(720).webp({ quality: 82 }).toBuffer()),
-  "{{LOGO_SMALL}}": await emit("logo-small.webp", await logo.clone().resize(120).webp({ quality: 85 }).toBuffer()),
+  "{{LOGO}}": await emit("logo.svg", await readFile(path.join(branding, "logo.svg"))),
 };
 for (const [token, file] of [
   ["{{FONT_INTER}}", "inter/files/inter-latin-wght-normal.woff2"],
