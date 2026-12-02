@@ -1,0 +1,13 @@
+# HSTS leaves out includeSubDomains and preload: this site may later sit on the
+# apex domain, and it should not set HTTPS policy for unrelated subdomains.
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# File names contain a content hash, so they never change in place.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
