@@ -1,0 +1,50 @@
+name: Landing page
+
+on:
+  push:
+    branches: [main]
+    paths: ["landing/**", "branding/**", ".github/workflows/landing.yml"]
+  pull_request:
+    paths: ["landing/**", "branding/**", ".github/workflows/landing.yml"]
+
+permissions:
+  contents: read
+
+# A newer push replaces an older preview, but never cuts off a production deploy.
+concurrency:
+  group: landing-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: landing
+    steps:
+      # Pinned to commits because a version tag can be moved to different code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: landing/package-lock.json
+
+      - run: npm ci
+      - run: npm run build
+
+      # GitHub withholds secrets from forks and Dependabot, so those only build.
+      - name: Deploy to Cloudflare Pages
+        if: >-
+          github.event_name == 'push' ||
+          (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # "main" is production. Previews use the PR number rather than the branch
+          # name, which is written by the PR author and could be anything.
+          PAGES_BRANCH: ${{ github.event_name == 'push' && 'main' || format('pr-{0}', github.event.number) }}
+        run: npx wrangler pages deploy dist --project-name=nimbus4students-landing --branch="$PAGES_BRANCH"
