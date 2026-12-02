@@ -1,0 +1,31 @@
+{
+  "name": "Nimbus4Students \u2014 Teal",
+  "colors": {
+    "primary": "#0D9488",
+    "primary_hover": "#0F766E",
+    "accent": "#22D3EE",
+    "glow": "#14B8A6",
+    "circuit_lines": "#2DD4BF",
+    "bg_start": "#071A1C",
+    "bg_end": "#0B2E33",
+    "surface_card": "#0F1F22",
+    "surface_field": "#081416",
+    "border": "#1F3A3E",
+    "text": "#FFFFFF",
+    "text_muted": "#94A3B8",
+    "text_subtle": "#CBD5E1"
+  },
+  "logo_gradient": [
+    "#0D9488",
+    "#22D3EE"
+  ],
+  "notes": [
+    "White text on #0D9488 is ~3.7:1 contrast: OK for bold/large text (buttons). For small body text on a teal background use #0F766E (~5.5:1).",
+    "Dark UI only; background is a dark teal gradient with a subtle 64px grid and circuit traces."
+  ],
+  "typography": {
+    "family": "Inter, system-ui, sans-serif",
+    "arabic": "Cairo, 'Noto Sans Arabic', sans-serif"
+  },
+  "slogan": "Your Cloud, Your Space"
+}
