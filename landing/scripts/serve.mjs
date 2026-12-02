@@ -8,6 +8,8 @@ import { gzipSync } from "node:zlib";
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "dist");
 const port = Number(process.env.PORT) || 4173;
+// Private to this computer by default; a container must set HOST=0.0.0.0 to be reachable.
+const host = process.env.HOST || "127.0.0.1";
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -49,4 +51,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { "Content-Type": "text/plain" }).end("Not found");
   }
-}).listen(port, "127.0.0.1", () => console.log(`Serving dist at http://localhost:${port}`));
+}).listen(port, host, () => console.log(`Serving dist at http://localhost:${port}`));
