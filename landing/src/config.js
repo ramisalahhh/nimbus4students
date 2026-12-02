@@ -11,11 +11,11 @@ window.NIMBUS_CONFIG = {
   // TODO: real support address
   SUPPORT_EMAIL: "support@nimbus4students.online",
 
-  // TODO: storage quota per student, e.g. "10 GB"
-  STORAGE_QUOTA: "TO_BE_CONFIRMED",
+  // Provisional until all the servers are ready. Keep it equal to the default
+  // quota set in Nextcloud.
+  STORAGE_QUOTA: "5 GB",
 
   SUPERVISOR: "Prof. Hussein Abd El Atty Elsayed",
 
-  // TODO: team member names
-  TEAM_MEMBERS: ["Rami Mohamed Salah", "Team member 2", "Team member 3", "Team member 4", "Team member 5"],
+  TEAM_MEMBERS: ["Fady Sameh", "Malak Sameh", "Abdullah Karam", "Rawan Waleed", "Rami Mohamed Salah"],
 };

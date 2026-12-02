@@ -39,8 +39,7 @@ All of these are in `src/config.js`, except the last.
 
 - [ ] `SUPPORT_EMAIL`: `support@nimbus4students.online` **does not receive mail yet**. Set up the mailbox before sharing the site, or set the value to `"TO_BE_CONFIRMED"` to show "announced soon" instead.
 - [ ] `SIGNUP_POLICY`: must be exactly `"university email self-signup"`, `"invite-only"` or `"accounts created by admin"`.
-- [ ] `STORAGE_QUOTA`: for example `"10 GB"`.
-- [ ] `TEAM_MEMBERS`: replace `"Team member 2"` to `"Team member 5"`. Until then the page says the rest of the team will be announced soon.
+- [ ] `STORAGE_QUOTA`: `5 GB` is provisional. Confirm it once all the servers are ready.
 - [ ] `NEXTCLOUD_URL`: confirm once Nextcloud has moved to its subdomain.
 - [ ] Policy for graduated students: `faq.a4` in `src/i18n.js`, both languages.
 
