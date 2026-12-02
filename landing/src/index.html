@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- Text lives in i18n.js and changeable values in config.js; the build fills both in. -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title"></title>
+  <meta name="description" data-i18n-attr="content:meta.description">
+  <meta name="theme-color" content="#071A1C">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="{{FONT_INTER}}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{CSS}}">
+  <script src="{{JS}}"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-i18n="nav.skip"></a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Nimbus4Students">
+        <img src="{{LOGO_SMALL}}" width="48" height="32" alt="">
+        <span class="brand-name" dir="ltr"><span>Nimbus4</span><span>Students</span></span>
+      </a>
+      <nav id="site-nav" class="site-nav" data-i18n-attr="aria-label:nav.menu">
+        <a href="#features" data-i18n="nav.features"></a>
+        <a href="#security" data-i18n="nav.security"></a>
+        <a href="#apps" data-i18n="nav.apps"></a>
+        <a href="#faq" data-i18n="nav.faq"></a>
+        <a href="#about" data-i18n="nav.about"></a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang" type="button" lang="ar" data-lang-toggle data-i18n="lang.toggle"></button>
+        <a class="btn btn-small" href="{{NEXTCLOUD_URL}}/login" data-i18n="nav.login"></a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button data-i18n-attr="aria-label:nav.menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+          <h1><span data-i18n="hero.title1"></span> <span data-i18n="hero.title2"></span></h1>
+          <p class="lead" data-i18n="hero.lead"></p>
+          <div class="hero-actions">
+            <a class="btn btn-large" href="{{NEXTCLOUD_URL}}/login" data-i18n="hero.cta"></a>
+            <a class="btn btn-large btn-outline" href="#apps" data-i18n="hero.cta2"></a>
+          </div>
+          <ul class="chips">
+            <li data-i18n="hero.chip1"></li>
+            <li data-i18n="hero.chip2"></li>
+            <li data-i18n="hero.chip3"></li>
+          </ul>
+        </div>
+        <!-- The traces use the original logo.png coordinates, so each one starts
+             exactly where a line of the logo ends. -->
+        <div class="hero-art" aria-hidden="true">
+          <svg class="traces" viewBox="170 295 815 543">
+            <g class="wire">
+              <path d="M352 397H150L-10 237V-400"/>
+              <path d="M322 470H120L-90 260V-400"/>
+              <path d="M258 516H60L-20 436"/>
+              <path d="M212 558H40"/>
+              <path d="M186 676L100 762V890"/>
+              <path d="M224 775L170 829V930"/>
+            </g>
+            <g class="pulse">
+              <path pathLength="100" d="M-10 -400V237L150 397H352"/>
+              <path pathLength="100" d="M-90 -400V260L120 470H322"/>
+              <path pathLength="100" d="M100 890V762L186 676"/>
+            </g>
+            <g class="pads">
+              <circle cx="-20" cy="436" r="13"/>
+              <circle cx="40" cy="558" r="13"/>
+              <circle cx="100" cy="890" r="13"/>
+              <circle cx="170" cy="930" r="13"/>
+            </g>
+          </svg>
+          <img src="{{LOGO}}" width="720" height="480" alt="" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="features.kicker"></p>
+          <h2 data-i18n="features.title"></h2>
+        </div>
+        <div class="bento">
+          <article class="card wide">
+            <svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+              <path d="M20 34v62a8 8 0 0 0 8 8h104a8 8 0 0 0 8-8V42a8 8 0 0 0-8-8H82L70 20H28a8 8 0 0 0-8 8z"/>
+              <path class="hot" d="M44 58h52M44 74h72M44 90h34"/>
+              <path d="M140 66h22l14-14"/><circle class="pad" cx="180" cy="48" r="5"/>
+            </svg>
+            <div><h3 data-i18n="features.f1.t"></h3><p data-i18n="features.f1.d"></p></div>
+          </article>
+          <article class="card">
+            <svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+              <path class="hot" d="M64 60h40l28-28h26M104 60h54M104 60l28 28h26"/>
+              <circle cx="46" cy="60" r="18"/>
+              <circle class="pad" cx="164" cy="32" r="6"/><circle class="pad" cx="164" cy="60" r="6"/><circle class="pad" cx="164" cy="88" r="6"/>
+            </svg>
+            <div><h3 data-i18n="features.f2.t"></h3><p data-i18n="features.f2.d"></p></div>
+          </article>
+          <article class="card">
+            <svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+              <rect x="22" y="26" width="92" height="60" rx="6"/><path d="M10 98h116"/>
+              <rect x="146" y="40" width="36" height="62" rx="7"/><path d="M160 92h8"/>
+              <path class="hot" d="M68 56h50l14 14h28"/><circle class="pad" cx="64" cy="56" r="5"/><circle class="pad" cx="164" cy="70" r="5"/>
+            </svg>
+            <div><h3 data-i18n="features.f3.t"></h3><p data-i18n="features.f3.d"></p></div>
+          </article>
+          <article class="card wide">
+            <svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+              <rect x="20" y="18" width="160" height="86" rx="8"/><path d="M20 42h160"/>
+              <path class="hot" d="M74 30h84"/><circle class="pad" cx="36" cy="30" r="3"/><circle class="pad" cx="50" cy="30" r="3"/>
+              <path d="M44 62h30l12 12h26M44 86h52"/><circle class="pad" cx="117" cy="74" r="5"/><circle class="pad" cx="101" cy="86" r="5"/>
+            </svg>
+            <div><h3 data-i18n="features.f4.t"></h3><p data-i18n="features.f4.d"></p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-level claims only. How the platform is built is admin-only, because
+         a public map of it would mostly help an attacker. -->
+    <section id="security" class="section section-band">
+      <div class="wrap split">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="security.kicker"></p>
+          <h2 data-i18n="security.title"></h2>
+          <p class="lead" data-i18n="security.lead"></p>
+        </div>
+        <ul class="rail">
+          <li><h3 data-i18n="security.r1.t"></h3><p data-i18n="security.r1.d"></p></li>
+          <li><h3 data-i18n="security.r2.t"></h3><p data-i18n="security.r2.d"></p></li>
+          <li><h3 data-i18n="security.r3.t"></h3><p data-i18n="security.r3.d"></p></li>
+          <li><h3 data-i18n="security.r4.t"></h3><p data-i18n="security.r4.d"></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="apps" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="apps.kicker"></p>
+          <h2 data-i18n="apps.title"></h2>
+          <p class="lead" data-i18n="apps.lead"></p>
+        </div>
+        <div class="address">
+          <code dir="ltr" data-server-address>{{NEXTCLOUD_URL}}</code>
+          <button class="btn" type="button" data-copy data-i18n="apps.copy"></button>
+        </div>
+        <p class="copy-status" role="status" data-copy-status></p>
+        <ul class="platforms">
+          <li>
+            <div><h3 data-i18n="apps.desktop"></h3><p id="desktop-os"><bdi data-i18n="apps.desktop.d"></bdi></p></div>
+            <div class="stores">
+              <a href="https://nextcloud.com/install/" rel="noopener" aria-describedby="desktop-os" data-i18n="apps.download"></a>
+            </div>
+          </li>
+          <li>
+            <h3 data-i18n="apps.android"></h3>
+            <div class="stores">
+              <a href="https://play.google.com/store/apps/details?id=com.nextcloud.client" rel="noopener" lang="en">Google Play</a>
+              <a href="https://f-droid.org/packages/com.nextcloud.client/" rel="noopener" lang="en">F-Droid</a>
+            </div>
+          </li>
+          <li>
+            <h3 data-i18n="apps.ios"></h3>
+            <div class="stores">
+              <a href="https://apps.apple.com/app/nextcloud/id1125420102" rel="noopener" lang="en">App Store</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-band">
+      <div class="wrap split">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="faq.kicker"></p>
+          <h2 data-i18n="faq.title"></h2>
+        </div>
+        <div class="faq">
+          <details open><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+          <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+          <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+          <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+          <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="wrap split">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="about.kicker"></p>
+          <h2 data-i18n="about.title"></h2>
+          <p class="lead" data-i18n="about.lead"></p>
+        </div>
+        <dl class="credits">
+          <div><dt data-i18n="about.supervisor"></dt><dd><bdi>{{SUPERVISOR}}</bdi></dd></div>
+          <div><dt data-i18n="about.team"></dt><dd><ul data-i18n="about.team.value"></ul></dd></div>
+          <div><dt data-i18n="about.contact"></dt><dd data-i18n="about.contact.value"></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p data-i18n="footer.rights"></p>
+      <ul>
+        <li><span data-i18n="footer.privacy"></span> (<span data-i18n="footer.soon"></span>)</li>
+        <li><span data-i18n="footer.terms"></span> (<span data-i18n="footer.soon"></span>)</li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
